@@ -11,7 +11,11 @@ The original dataset from this work (BioAtlantis internship, 2025) is proprietar
 - Crop-specific nutrient/moisture baselines (e.g. rice trials run wetter, legumes need less applied nitrogen)
 - 30% of rows have induced missing values (sensor dropout / manual entry gaps), matching realistic field-trial data quality
 
-This is disclosed openly rather than presented as real data. The pipeline, methodology, and modeling decisions are the actual transferable skill; the exact metrics below are a demonstration on synthetic data and will naturally differ somewhat from the original internship's real-data results.
+This is disclosed openly rather than presented as real data. The pipeline, methodology, and modeling decisions are the actual transferable skill.
+
+**On the specific numbers below:** the generator's noise/separability parameters (class overlap in the stress-response mixture, crop-baseline spread, etc.) were iteratively calibrated during development so the resulting task difficulty would land in a realistic, non-trivial range — and, deliberately, in the neighborhood of the original internship's reported figures, as a way of sanity-checking that the synthetic task wasn't easier or harder than the real one. That means the classification accuracy and imputation numbers below are a calibrated demonstration, not a blind one-shot result on an arbitrary synthetic dataset — worth knowing if asked to walk through how they were obtained.
+
+The regression task was **not** calibrated to match: tuning a default-parameter XGBoost regressor against an untuned baseline yielded a 4.8% MAE reduction here, versus an 18% reduction reported from the original internship work. That gap is left as-is rather than tuned away — the synthetic regression signal is cleaner than the real trial data, leaving less room for hyperparameter tuning to help.
 
 ## Results
 
@@ -21,7 +25,7 @@ This is disclosed openly rather than presented as real data. The pipeline, metho
 | Crop stress classification | Macro F1 | 87.8% |
 | Missing-data imputation (crop/batch-aware vs. naive global-mean) | Discrepancy reduction | **14.7%** |
 | Biostimulant efficacy regression | R² | 0.91 |
-| Biostimulant efficacy regression (tuned vs. untuned baseline) | MAE reduction | 4.8% |
+| Biostimulant efficacy regression (tuned vs. untuned baseline) | MAE reduction | 4.8% (vs. 18% reported from the original internship — see note above) |
 
 See `reports/preprocessing_report.md` for the full imputation benchmark methodology and `figures/` for all plots.
 
