@@ -1,0 +1,59 @@
+{
+  "random_forest": {
+    "accuracy": 0.8557692307692307,
+    "macro_f1": 0.8561830653024632,
+    "best_params": {
+      "n_estimators": 200,
+      "min_samples_split": 4,
+      "min_samples_leaf": 1,
+      "max_features": "log2",
+      "max_depth": null
+    }
+  },
+  "xgboost": {
+    "accuracy": 0.8791208791208791,
+    "macro_f1": 0.8774504612082561,
+    "best_params": {
+      "subsample": 0.7,
+      "n_estimators": 150,
+      "min_child_weight": 1,
+      "max_depth": 5,
+      "learning_rate": 0.1,
+      "colsample_bytree": 0.7
+    }
+  },
+  "best_model": "XGBoost",
+  "best_accuracy": 0.8791208791208791,
+  "confusion_matrix": [
+    [
+      302,
+      24,
+      0
+    ],
+    [
+      33,
+      212,
+      12
+    ],
+    [
+      0,
+      19,
+      126
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "Low",
+    "Moderate",
+    "Severe"
+  ],
+  "top_features": {
+    "temperature_c": 0.18314298102239973,
+    "ph_deviation": 0.16594281348283138,
+    "potassium_kg_ha": 0.10308367508919247,
+    "phosphorus_kg_ha": 0.09301085458277686,
+    "soil_ph": 0.0838641136975501,
+    "nitrogen_kg_ha": 0.0643640159048566,
+    "soil_moisture_pct": 0.05144934924446816,
+    "npk_balance": 0.04809551025549478
+  }
+}
